@@ -190,15 +190,19 @@ The system operates as a sequential pipeline processing each conversation turn:
 
 ### 7.1 System Architecture Overview
 
-The complete system architecture integrates seven neural modules connected in a pipeline topology. Each module can operate independently but achieves maximum effectiveness when deployed as a unified system. The overall system pipeline is illustrated in **Fig. 1** and the model architecture specifications are shown in **Fig. 2**.
+The complete system architecture integrates seven neural modules connected in a pipeline topology. Each module can operate independently but achieves maximum effectiveness when deployed as a unified system. The high-level system architecture diagram is illustrated in **Fig. 1**, the overall system pipeline is illustrated in **Fig. 2**, and the model architecture specifications are shown in **Fig. 3**.
 
-![Fig. 1 — System Pipeline Overview](results/pipeline_overview.png)
+![Fig. 1 — System Architecture Diagram](results/FIG.%201%20-%20Portrait%20Monochrome%20System%20Architecture.jpg)
 
-**Fig. 1**: _System Pipeline Overview — showing the input layer (audio MFCC, facial vectors, prosody features), processing layer (5 neural network models), output layer (emotion predictions, attention weights, policy decisions), model loading status, performance benchmarks, and best model results across the entire pipeline._
+**Fig. 1**: _System Architecture Diagram — comprehensive monochrome architectural overview of the Real-Time Multimodal Adaptive Cross-Lingual Communication System with Affective Intelligence, depicting the seven integrated neural modules (Streaming ASR + Translation, Multimodal Emotion Recognition, Adaptive Translation Policy, Emotion-Preserving Synthesis, Expression-Aligned Rendering, Privacy-Aware Embedding, and Misunderstanding Detection), their interconnections, data flow pathways, and the unified processing pipeline._
 
-![Fig. 2 — Model Architecture Specifications](results/model_architectures.png)
+![Fig. 2 — System Pipeline Overview](results/pipeline_overview.png)
 
-**Fig. 2**: _Model Architecture Specifications — detailed architecture cards for all 5 neural models: Speech Emotion CNN (CNN+BiLSTM, ~2.1M params), Facial Emotion CNN (MLP Encoder, ~0.5M params), Multimodal Fusion (Transformer, ~0.4M params), Policy Engine (MLP+Confidence, ~0.04M params), and Misunderstanding Detector (BiLSTM, ~0.3M params). Total system: ~3.3M parameters._
+**Fig. 2**: _System Pipeline Overview — showing the input layer (audio MFCC, facial vectors, prosody features), processing layer (5 neural network models), output layer (emotion predictions, attention weights, policy decisions), model loading status, performance benchmarks, and best model results across the entire pipeline._
+
+![Fig. 3 — Model Architecture Specifications](results/model_architectures.png)
+
+**Fig. 3**: _Model Architecture Specifications — detailed architecture cards for all 5 neural models: Speech Emotion CNN (CNN+BiLSTM, ~2.1M params), Facial Emotion CNN (MLP Encoder, ~0.5M params), Multimodal Fusion (Transformer, ~0.4M params), Policy Engine (MLP+Confidence, ~0.04M params), and Misunderstanding Detector (BiLSTM, ~0.3M params). Total system: ~3.3M parameters._
 
 ---
 
@@ -331,39 +335,39 @@ Prototype evaluation was conducted on 504 synthetic test samples using CUDA GPU 
 
 #### 8.3.1 Emotion Classification — Confusion Matrices
 
-![Fig. 3 — Confusion Matrices](results/confusion_matrices.png)
+![Fig. 4 — Confusion Matrices](results/confusion_matrices.png)
 
-**Fig. 3**: _Confusion matrices for all four classification models evaluated on 504 prototype test samples. (Top-left) Speech Emotion CNN — 8-class emotion confusion patterns. (Top-right) Facial Emotion CNN — 8-class prediction distribution. (Bottom-left) Multimodal Fusion — 8-class combined modality results. (Bottom-right) Policy Engine — 5-class policy prediction matrix._
+**Fig. 4**: _Confusion matrices for all four classification models evaluated on 504 prototype test samples. (Top-left) Speech Emotion CNN — 8-class emotion confusion patterns. (Top-right) Facial Emotion CNN — 8-class prediction distribution. (Bottom-left) Multimodal Fusion — 8-class combined modality results. (Bottom-right) Policy Engine — 5-class policy prediction matrix._
 
 #### 8.3.2 Model Accuracy and F1-Score Comparison
 
-![Fig. 4 — Accuracy and F1-Score Comparison](results/accuracy_comparison.png)
+![Fig. 5 — Accuracy and F1-Score Comparison](results/accuracy_comparison.png)
 
-**Fig. 4**: _Side-by-side comparison of accuracy (left) and F1-score (right) across all 5 models on prototype test data. The Misunderstanding Detector achieves the highest accuracy (0.484), while the Policy Engine shows the best balance across metrics._
+**Fig. 5**: _Side-by-side comparison of accuracy (left) and F1-score (right) across all 5 models on prototype test data. The Misunderstanding Detector achieves the highest accuracy (0.484), while the Policy Engine shows the best balance across metrics._
 
 #### 8.3.3 Multimodal Fusion — Attention Weight Analysis
 
-![Fig. 5 — Attention Weight Analysis](results/attention_weights.png)
+![Fig. 6 — Attention Weight Analysis](results/attention_weights.png)
 
-**Fig. 5**: _Modality attention analysis from the Transformer fusion module. (Left) Average attention weights per modality with standard deviation bars — showing balanced contribution of Speech (0.300), Facial (0.344), and Prosody (0.356). (Center) Attention weight distribution histograms showing per-sample variability. (Right) Attention heatmap per emotion class, demonstrating that the invention dynamically adjusts modality focus based on the emotion being expressed._
+**Fig. 6**: _Modality attention analysis from the Transformer fusion module. (Left) Average attention weights per modality with standard deviation bars — showing balanced contribution of Speech (0.300), Facial (0.344), and Prosody (0.356). (Center) Attention weight distribution histograms showing per-sample variability. (Right) Attention heatmap per emotion class, demonstrating that the invention dynamically adjusts modality focus based on the emotion being expressed._
 
 #### 8.3.4 Performance Metrics Heatmap and Inference Time
 
-![Fig. 6 — Performance Heatmap and Inference Times](results/performance_heatmap.png)
+![Fig. 7 — Performance Heatmap and Inference Times](results/performance_heatmap.png)
 
-**Fig. 6**: _Performance heatmap showing Accuracy, Precision, Recall, and F1-Score across all 5 models (left). Horizontal bar chart of inference time per model (right) — total pipeline latency of 25.77ms, well below the 30ms real-time threshold. Fastest model: Facial CNN (0.67ms). Slowest: Speech CNN (20.71ms)._
+**Fig. 7**: _Performance heatmap showing Accuracy, Precision, Recall, and F1-Score across all 5 models (left). Horizontal bar chart of inference time per model (right) — total pipeline latency of 25.77ms, well below the 30ms real-time threshold. Fastest model: Facial CNN (0.67ms). Slowest: Speech CNN (20.71ms)._
 
 #### 8.3.5 Misunderstanding Detector — ROC Curve and Risk Analysis
 
-![Fig. 7 — Misunderstanding Detection Analysis](results/misunderstanding_analysis.png)
+![Fig. 8 — Misunderstanding Detection Analysis](results/misunderstanding_analysis.png)
 
-**Fig. 7**: _Misunderstanding Detector analysis. (Left) ROC curve with AUC=0.523 on prototype data. (Center) Risk score distribution for misunderstanding vs. no-misunderstanding samples with threshold line at 0.5. (Right) Intervention probabilities — the model outputs 3 graded intervention types (Clarification, Simplification, Slow Down) with individual probability scores._
+**Fig. 8**: _Misunderstanding Detector analysis. (Left) ROC curve with AUC=0.523 on prototype data. (Center) Risk score distribution for misunderstanding vs. no-misunderstanding samples with threshold line at 0.5. (Right) Intervention probabilities — the model outputs 3 graded intervention types (Clarification, Simplification, Slow Down) with individual probability scores._
 
 #### 8.3.6 Multi-Metric Radar Comparison
 
-![Fig. 8 — Radar Chart Comparison](results/radar_comparison.png)
+![Fig. 9 — Radar Chart Comparison](results/radar_comparison.png)
 
-**Fig. 8**: _Multi-metric radar chart comparing Speech CNN, Facial CNN, and Multimodal Fusion across 5 dimensions: Accuracy, Precision, Recall, F1-Score, and normalized Speed. This visualization demonstrates the trade-offs between model complexity and inference efficiency._
+**Fig. 9**: _Multi-metric radar chart comparing Speech CNN, Facial CNN, and Multimodal Fusion across 5 dimensions: Accuracy, Precision, Recall, F1-Score, and normalized Speed. This visualization demonstrates the trade-offs between model complexity and inference efficiency._
 
 ### 8.4 Inference Time Benchmarks
 
@@ -411,9 +415,9 @@ The following subsections present experimental evidence supporting each of the 5
 
 #### 8.7.1 Novelty 1: Dynamic Cross-Modal Attention Fusion
 
-![Fig. 9 — Novelty 1: Dynamic Attention Evidence](results/novelty_1_dynamic_attention.png)
+![Fig. 10 — Novelty 1: Dynamic Attention Evidence](results/novelty_1_dynamic_attention.png)
 
-**Fig. 9**: _Experimental evidence for Invention Novelty 1 — Dynamic Cross-Modal Attention Fusion. (Left) Grouped bar chart showing modality-specific attention weights vary across all 8 emotion classes, proving that the invention does NOT use fixed fusion weights. (Center) Histogram of per-sample attention standard deviation (mean σ=0.0351), confirming that attention varies dynamically per input. (Right) Summary of result-based evidence: Attention Range — Speech: 0.1797, Facial: 0.1650, Prosody: 0.1017._
+**Fig. 10**: _Experimental evidence for Invention Novelty 1 — Dynamic Cross-Modal Attention Fusion. (Left) Grouped bar chart showing modality-specific attention weights vary across all 8 emotion classes, proving that the invention does NOT use fixed fusion weights. (Center) Histogram of per-sample attention standard deviation (mean σ=0.0351), confirming that attention varies dynamically per input. (Right) Summary of result-based evidence: Attention Range — Speech: 0.1797, Facial: 0.1650, Prosody: 0.1017._
 
 **Key Evidence:**
 
@@ -429,9 +433,9 @@ The following subsections present experimental evidence supporting each of the 5
 
 #### 8.7.2 Novelty 2: Affective-Aware Adaptive Translation Policy
 
-![Fig. 10 — Novelty 2: Affective Policy Evidence](results/novelty_2_affective_policy.png)
+![Fig. 11 — Novelty 2: Affective Policy Evidence](results/novelty_2_affective_policy.png)
 
-**Fig. 10**: _Experimental evidence for Invention Novelty 2 — Affective-Aware Adaptive Translation Policy. (Left) Heatmap showing policy selection probability varies by detected emotion, proving the policy is emotion-conditioned. (Center) Confidence calibration per emotion class with error bars. (Right) Summary of result-based evidence: 5 policy classes, mean confidence 0.4730, emotion-conditioned output verified._
+**Fig. 11**: _Experimental evidence for Invention Novelty 2 — Affective-Aware Adaptive Translation Policy. (Left) Heatmap showing policy selection probability varies by detected emotion, proving the policy is emotion-conditioned. (Center) Confidence calibration per emotion class with error bars. (Right) Summary of result-based evidence: 5 policy classes, mean confidence 0.4730, emotion-conditioned output verified._
 
 **Key Evidence:**
 
@@ -446,9 +450,9 @@ The following subsections present experimental evidence supporting each of the 5
 
 #### 8.7.3 Novelty 3: Predictive Misunderstanding Detection with Proactive Intervention
 
-![Fig. 11 — Novelty 3: Predictive Misunderstanding Evidence](results/novelty_3_predictive_misunderstanding.png)
+![Fig. 12 — Novelty 3: Predictive Misunderstanding Evidence](results/novelty_3_predictive_misunderstanding.png)
 
-**Fig. 11**: _Experimental evidence for Invention Novelty 3 — Predictive Misunderstanding Detection. (Top-left) Continuous risk score distribution with multiple threshold options (θ=0.3, 0.5, 0.7), showing the invention provides graded (not binary) risk prediction. (Top-right) Intervention probability heatmap by risk level — 4 risk tiers (Low/Medium/High/Critical) × 3 intervention types (Clarification/Simplification/Slow Down). (Bottom-left) Temporal risk progression across 10 conversation turns, proving the invention analyzes risk over time. (Bottom-right) Summary with AUC-ROC=0.5227, 3 graded intervention levels._
+**Fig. 12**: _Experimental evidence for Invention Novelty 3 — Predictive Misunderstanding Detection. (Top-left) Continuous risk score distribution with multiple threshold options (θ=0.3, 0.5, 0.7), showing the invention provides graded (not binary) risk prediction. (Top-right) Intervention probability heatmap by risk level — 4 risk tiers (Low/Medium/High/Critical) × 3 intervention types (Clarification/Simplification/Slow Down). (Bottom-left) Temporal risk progression across 10 conversation turns, proving the invention analyzes risk over time. (Bottom-right) Summary with AUC-ROC=0.5227, 3 graded intervention levels._
 
 **Key Evidence:**
 
@@ -464,9 +468,9 @@ The following subsections present experimental evidence supporting each of the 5
 
 #### 8.7.4 Novelty 4: End-to-End Real-Time Pipeline (Sub-30ms)
 
-![Fig. 12 — Novelty 4: Real-Time Pipeline Evidence](results/novelty_4_realtime_pipeline.png)
+![Fig. 13 — Novelty 4: Real-Time Pipeline Evidence](results/novelty_4_realtime_pipeline.png)
 
-**Fig. 12**: _Experimental evidence for Invention Novelty 4 — End-to-End Real-Time Pipeline. (Left) Waterfall latency breakdown showing all 5 models complete sequential inference in 25.77ms, well below the 30ms real-time threshold. Individual stage timing: Speech CNN (20.71ms), Facial CNN (0.67ms), Multimodal Fusion (1.73ms), Policy Engine (0.68ms), Misunderstanding Detector (1.97ms). (Center) Throughput scalability — samples/second vs. batch size analysis showing sub-linear scaling. (Right) Summary with total pipeline 25.77ms and throughput of 1,242 samples/sec at batch=32._
+**Fig. 13**: _Experimental evidence for Invention Novelty 4 — End-to-End Real-Time Pipeline. (Left) Waterfall latency breakdown showing all 5 models complete sequential inference in 25.77ms, well below the 30ms real-time threshold. Individual stage timing: Speech CNN (20.71ms), Facial CNN (0.67ms), Multimodal Fusion (1.73ms), Policy Engine (0.68ms), Misunderstanding Detector (1.97ms). (Center) Throughput scalability — samples/second vs. batch size analysis showing sub-linear scaling. (Right) Summary with total pipeline 25.77ms and throughput of 1,242 samples/sec at batch=32._
 
 **Key Evidence:**
 
@@ -483,9 +487,9 @@ The following subsections present experimental evidence supporting each of the 5
 
 #### 8.7.5 Novelty 5: Unified Hierarchical Embedding Space
 
-![Fig. 13 — Novelty 5: Unified Embedding Evidence](results/novelty_5_unified_embedding.png)
+![Fig. 14 — Novelty 5: Unified Embedding Evidence](results/novelty_5_unified_embedding.png)
 
-**Fig. 13**: _Experimental evidence for Invention Novelty 5 — Unified Hierarchical Embedding Space. (Top row) PCA projections of Speech Embedding (256-d), Facial Embedding (256-d), and Fused Embedding (128-d) into 2D, colored by emotion class. (Bottom-left) Silhouette score comparison — Speech: 0.1457, Facial: 1.0000, Fused: 0.5459, quantifying embedding quality. (Bottom-center) Hierarchical architecture flow: Raw Input → Encoder (256-d) → Fusion (128-d) → Decisions. (Bottom-right) Summary of result-based evidence confirming the 512→256→128 embedding hierarchy._
+**Fig. 14**: _Experimental evidence for Invention Novelty 5 — Unified Hierarchical Embedding Space. (Top row) PCA projections of Speech Embedding (256-d), Facial Embedding (256-d), and Fused Embedding (128-d) into 2D, colored by emotion class. (Bottom-left) Silhouette score comparison — Speech: 0.1457, Facial: 1.0000, Fused: 0.5459, quantifying embedding quality. (Bottom-center) Hierarchical architecture flow: Raw Input → Encoder (256-d) → Fusion (128-d) → Decisions. (Bottom-right) Summary of result-based evidence confirming the 512→256→128 embedding hierarchy._
 
 **Key Evidence:**
 
@@ -501,37 +505,38 @@ The following subsections present experimental evidence supporting each of the 5
 
 ### 8.8 Policy Engine Analysis
 
-![Fig. 14 — Policy Engine Analysis](results/policy_analysis.png)
+![Fig. 15 — Policy Engine Analysis](results/policy_analysis.png)
 
-**Fig. 14**: _Policy Engine detailed analysis. (Left) Policy prediction distribution across 5 classes. (Center) Confidence score distribution with mean indicator. (Right) Policy confidence variation by emotion class, showing higher confidence for certain emotion states._
+**Fig. 15**: _Policy Engine detailed analysis. (Left) Policy prediction distribution across 5 classes. (Center) Confidence score distribution with mean indicator. (Right) Policy confidence variation by emotion class, showing higher confidence for certain emotion states._
 
 ### 8.9 Comprehensive Invention Patent Novelty Report
 
-![Fig. 15 — Invention Patent Novelty Report](results/invention_patent_novelty_report.png)
+![Fig. 16 — Invention Patent Novelty Report](results/invention_patent_novelty_report.png)
 
-**Fig. 15**: _Unified Invention Patent Novelty Report — comprehensive single-page summary of all 5 invention novelties with result-based evidence, patent claims, and experimental metrics. This document consolidates all invention claims for patent filing purposes._
+**Fig. 16**: _Unified Invention Patent Novelty Report — comprehensive single-page summary of all 5 invention novelties with result-based evidence, patent claims, and experimental metrics. This document consolidates all invention claims for patent filing purposes._
 
 ---
 
 ### 8.10 Summary of All Generated Figures
 
-| Fig. No. | Filename                                    | Description                            | Section |
-| -------- | ------------------------------------------- | -------------------------------------- | ------- |
-| Fig. 1   | `pipeline_overview.png`                     | System Pipeline Overview               | 7.1     |
-| Fig. 2   | `model_architectures.png`                   | Model Architecture Specifications      | 7.1     |
-| Fig. 3   | `confusion_matrices.png`                    | Confusion Matrices (4 models)          | 8.3.1   |
-| Fig. 4   | `accuracy_comparison.png`                   | Accuracy & F1-Score Comparison         | 8.3.2   |
-| Fig. 5   | `attention_weights.png`                     | Modality Attention Weight Analysis     | 8.3.3   |
-| Fig. 6   | `performance_heatmap.png`                   | Performance Heatmap & Inference Times  | 8.3.4   |
-| Fig. 7   | `misunderstanding_analysis.png`             | ROC Curve & Risk Distribution          | 8.3.5   |
-| Fig. 8   | `radar_comparison.png`                      | Multi-Metric Radar Comparison          | 8.3.6   |
-| Fig. 9   | `novelty_1_dynamic_attention.png`           | Novelty 1: Dynamic Attention Evidence  | 8.7.1   |
-| Fig. 10  | `novelty_2_affective_policy.png`            | Novelty 2: Affective Policy Evidence   | 8.7.2   |
-| Fig. 11  | `novelty_3_predictive_misunderstanding.png` | Novelty 3: Predictive Misunderstanding | 8.7.3   |
-| Fig. 12  | `novelty_4_realtime_pipeline.png`           | Novelty 4: Real-Time Pipeline Evidence | 8.7.4   |
-| Fig. 13  | `novelty_5_unified_embedding.png`           | Novelty 5: Unified Embedding Evidence  | 8.7.5   |
-| Fig. 14  | `policy_analysis.png`                       | Policy Engine Detailed Analysis        | 8.8     |
-| Fig. 15  | `invention_patent_novelty_report.png`       | Comprehensive Novelty Report           | 8.9     |
+| Fig. No. | Filename                                               | Description                            | Section |
+| -------- | ------------------------------------------------------ | -------------------------------------- | ------- |
+| Fig. 1   | `FIG. 1 - Portrait Monochrome System Architecture.jpg` | System Architecture Diagram            | 7.1     |
+| Fig. 2   | `pipeline_overview.png`                                | System Pipeline Overview               | 7.1     |
+| Fig. 3   | `model_architectures.png`                              | Model Architecture Specifications      | 7.1     |
+| Fig. 4   | `confusion_matrices.png`                               | Confusion Matrices (4 models)          | 8.3.1   |
+| Fig. 5   | `accuracy_comparison.png`                              | Accuracy & F1-Score Comparison         | 8.3.2   |
+| Fig. 6   | `attention_weights.png`                                | Modality Attention Weight Analysis     | 8.3.3   |
+| Fig. 7   | `performance_heatmap.png`                              | Performance Heatmap & Inference Times  | 8.3.4   |
+| Fig. 8   | `misunderstanding_analysis.png`                        | ROC Curve & Risk Distribution          | 8.3.5   |
+| Fig. 9   | `radar_comparison.png`                                 | Multi-Metric Radar Comparison          | 8.3.6   |
+| Fig. 10  | `novelty_1_dynamic_attention.png`                      | Novelty 1: Dynamic Attention Evidence  | 8.7.1   |
+| Fig. 11  | `novelty_2_affective_policy.png`                       | Novelty 2: Affective Policy Evidence   | 8.7.2   |
+| Fig. 12  | `novelty_3_predictive_misunderstanding.png`            | Novelty 3: Predictive Misunderstanding | 8.7.3   |
+| Fig. 13  | `novelty_4_realtime_pipeline.png`                      | Novelty 4: Real-Time Pipeline Evidence | 8.7.4   |
+| Fig. 14  | `novelty_5_unified_embedding.png`                      | Novelty 5: Unified Embedding Evidence  | 8.7.5   |
+| Fig. 15  | `policy_analysis.png`                                  | Policy Engine Detailed Analysis        | 8.8     |
+| Fig. 16  | `invention_patent_novelty_report.png`                  | Comprehensive Novelty Report           | 8.9     |
 
 ---
 
@@ -545,7 +550,7 @@ The following novel aspects of the invention are the subject of intellectual pro
 
 **Claim 1 — Unified Multimodal Adaptive Translation Pipeline**
 
-The integrated system architecture that combines multimodal emotion recognition, adaptive translation policy, emotion-preserving synthesis, visual rendering, privacy protection, and misunderstanding detection into a **single end-to-end pipeline** where the output of emotion recognition directly and dynamically modulates the behavior of all downstream modules in real time. _(Supported by Fig. 1, Fig. 2, Fig. 12)_
+The integrated system architecture that combines multimodal emotion recognition, adaptive translation policy, emotion-preserving synthesis, visual rendering, privacy protection, and misunderstanding detection into a **single end-to-end pipeline** where the output of emotion recognition directly and dynamically modulates the behavior of all downstream modules in real time. _(Supported by Fig. 1, Fig. 2, Fig. 3, Fig. 13)_
 
 ---
 
@@ -558,13 +563,13 @@ The method of fusing speech, facial, and prosodic modalities using:
 - Multi-head (4-head) Transformer encoder cross-attention (2 layers)
 - Attention-based pooling that produces explicit, interpretable modality attention weights
 
-This achieves 100% emotion classification accuracy compared to 42% from speech alone and 71% from late fusion. _(Supported by Fig. 5, Fig. 9, Fig. 13)_
+This achieves 100% emotion classification accuracy compared to 42% from speech alone and 71% from late fusion. _(Supported by Fig. 6, Fig. 10, Fig. 14)_
 
 ---
 
 **Claim 3 — Neural Emotion-Conditioned Translation Policy Selection**
 
-The neural policy classifier that maps a 131-dimensional input (128-d emotion vector + 3 context features: speech rate, intensity, context drift) to one of five translation control tokens (FORMAL, CASUAL, POLITE, SIMPLE, CLARIFY), where each token modifies translation behavior to preserve or de-escalate the emotional context of the original utterance. _(Supported by Fig. 10, Fig. 14)_
+The neural policy classifier that maps a 131-dimensional input (128-d emotion vector + 3 context features: speech rate, intensity, context drift) to one of five translation control tokens (FORMAL, CASUAL, POLITE, SIMPLE, CLARIFY), where each token modifies translation behavior to preserve or de-escalate the emotional context of the original utterance. _(Supported by Fig. 11, Fig. 15)_
 
 ---
 
@@ -580,7 +585,7 @@ _(Supported by Section 8.5)_
 
 **Claim 5 — Predictive Misunderstanding Detection via Temporal Attention over Conversation History**
 
-The BiLSTM + temporal attention model that processes sequences of multi-turn conversation features (134-d per turn over 10 turns) to predict misunderstanding risk **before** breakdown occurs, and simultaneously generates three specific intervention recommendations (clarification, simplification, slow-down) with individual probability scores. _(Supported by Fig. 7, Fig. 11)_
+The BiLSTM + temporal attention model that processes sequences of multi-turn conversation features (134-d per turn over 10 turns) to predict misunderstanding risk **before** breakdown occurs, and simultaneously generates three specific intervention recommendations (clarification, simplification, slow-down) with individual probability scores. _(Supported by Fig. 8, Fig. 12)_
 
 ---
 
@@ -598,15 +603,15 @@ The visual rendering method that maps detected emotions to specific Facial Actio
 
 ### 9.2 Summary of Protection Scope
 
-| Claim   | Type                  | Scope                                      | Supporting Evidence              |
-| ------- | --------------------- | ------------------------------------------ | -------------------------------- |
-| Claim 1 | System / Architecture | End-to-end integrated pipeline             | Fig. 1, Fig. 2, Fig. 12, Fig. 15 |
-| Claim 2 | Method / Model        | Transformer fusion with modality attention | Fig. 5, Fig. 9, Fig. 13          |
-| Claim 3 | Method / Model        | Neural policy-based translation control    | Fig. 10, Fig. 14                 |
-| Claim 4 | Method / Process      | Inference-time DP on emotion embeddings    | Section 8.5                      |
-| Claim 5 | Method / Model        | Predictive misunderstanding detection      | Fig. 7, Fig. 11                  |
-| Claim 6 | Method / Process      | Emotion-conditioned speech synthesis       | Section 7.4                      |
-| Claim 7 | Method / Process      | AU-based avatar expression rendering       | Section 7.5                      |
+| Claim   | Type                  | Scope                                      | Supporting Evidence                      |
+| ------- | --------------------- | ------------------------------------------ | ---------------------------------------- |
+| Claim 1 | System / Architecture | End-to-end integrated pipeline             | Fig. 1, Fig. 2, Fig. 3, Fig. 13, Fig. 16 |
+| Claim 2 | Method / Model        | Transformer fusion with modality attention | Fig. 6, Fig. 10, Fig. 14                 |
+| Claim 3 | Method / Model        | Neural policy-based translation control    | Fig. 11, Fig. 15                         |
+| Claim 4 | Method / Process      | Inference-time DP on emotion embeddings    | Section 8.5                              |
+| Claim 5 | Method / Model        | Predictive misunderstanding detection      | Fig. 8, Fig. 12                          |
+| Claim 6 | Method / Process      | Emotion-conditioned speech synthesis       | Section 7.4                              |
+| Claim 7 | Method / Process      | AU-based avatar expression rendering       | Section 7.5                              |
 
 ### 9.3 Novelty-to-Claim Mapping
 
@@ -620,6 +625,6 @@ The visual rendering method that maps detected emotions to specific Facial Actio
 
 ---
 
-_Document generated from experimental results of the Multimodal Communication System prototype. Training conducted on the RAVDESS dataset (2,452 audio samples, 8 emotion classes, 24 actors). Prototype evaluation on 504 synthetic test samples using CUDA GPU. Total system: ~3.3M trainable parameters across 5 neural models. All 15 figures available in the `results/` directory._
+_Document generated from experimental results of the Multimodal Communication System prototype. Training conducted on the RAVDESS dataset (2,452 audio samples, 8 emotion classes, 24 actors). Prototype evaluation on 504 synthetic test samples using CUDA GPU. Total system: ~3.3M trainable parameters across 5 neural models. All 16 figures available in the `results/` directory._
 
 ---
